@@ -1,0 +1,11 @@
+walmart_project:
+  outputs:
+    dev:
+      catalog: walmart
+      host: ***DATABRICKS_HOST_REMOVED***
+      http_path: /sql/1.0/warehouses/***WAREHOUSE_ID_REMOVED***
+      schema: dbt_schema
+      threads: 1
+      token: ***DATABRICKS_TOKEN_REMOVED***
+      type: databricks
+  target: dev
