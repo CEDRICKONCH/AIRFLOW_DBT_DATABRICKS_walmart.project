@@ -2,10 +2,7 @@ from databricks.sdk import WorkspaceClient
 from databricks.sdk.service.jobs import RunLifeCycleState, RunResultState
 import time
 
-ws = WorkspaceClient(
-    host="https://***DATABRICKS_HOST_REMOVED***",
-    token="***DATABRICKS_TOKEN_REMOVED***"
-)
+ws = WorkspaceClient()
 
 job_trigger = ws.jobs.run_now(job_id=***DATABRICKS_JOB_ID_REMOVED***)
 

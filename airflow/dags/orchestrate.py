@@ -1,21 +1,29 @@
+import os
+
 from databricks.sdk import WorkspaceClient
 from databricks.sdk.service.jobs import RunLifeCycleState, RunResultState
 import time
-from airflow.sdk import dag, task
 from airflow.operators.bash import BashOperator
+import pendulum
+from airflow.sdk import dag, task
 
 
-@dag
+
+@dag(
+        dag_id="orchestrate",
+        schedule="0 11 * * * ",
+        catchup=False,
+        start_date=pendulum.datetime(year=2023, month=7, day=13, tz="Europe/Paris")
+)
+
 def orchestrate():
 
     @task
     def ingest_cdc():
-        ws = WorkspaceClient(
-        host="https://***DATABRICKS_HOST_REMOVED***",
-        token="***DATABRICKS_TOKEN_REMOVED***"
-        )
+        # Picks up DATABRICKS_HOST / DATABRICKS_TOKEN from the container environment (see .env).
+        ws = WorkspaceClient()
 
-        job_trigger = ws.jobs.run_now(job_id=***DATABRICKS_JOB_ID_REMOVED***)
+        job_trigger = ws.jobs.run_now(job_id=int(os.environ["DATABRICKS_CDC_JOB_ID"]))
 
         while True:
 

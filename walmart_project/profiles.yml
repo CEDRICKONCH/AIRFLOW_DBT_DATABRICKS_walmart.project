@@ -2,10 +2,10 @@ walmart_project:
   outputs:
     dev:
       catalog: walmart
-      host: ***DATABRICKS_HOST_REMOVED***
-      http_path: /sql/1.0/warehouses/***WAREHOUSE_ID_REMOVED***
+      host: "{{ env_var('DBT_DATABRICKS_HOST') }}"
+      http_path: "{{ env_var('DBT_DATABRICKS_HTTP_PATH') }}"
       schema: dbt_schema
       threads: 1
-      token: ***DATABRICKS_TOKEN_REMOVED***
+      token: "{{ env_var('DBT_DATABRICKS_TOKEN') }}"
       type: databricks
   target: dev

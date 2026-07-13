@@ -8,3 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Secrets / local environment (holds DATABRICKS_HOST, DATABRICKS_TOKEN, etc.)
+airflow/.env
+.env
